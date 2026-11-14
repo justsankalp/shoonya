@@ -1,0 +1,12 @@
+{
+  "name": "Shoonya",
+  "short_name": "Shoonya",
+  "description": "A quiet 12-18 minute timer",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
