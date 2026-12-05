@@ -1,6 +1,6 @@
 // Offline support: cache the app shell, serve from cache, refresh in the background.
 // Only same-origin GET requests are handled; GitHub API calls always go to the network.
-const CACHE = 'shoonya-v1';
+const CACHE = 'shoonya-v2';
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
@@ -21,7 +21,7 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);
+    for (const k of await caches.keys()) if (k.startsWith('shoonya-') && k !== CACHE) await caches.delete(k); // other apps share this storage
     await self.clients.claim();
   })());
 });
